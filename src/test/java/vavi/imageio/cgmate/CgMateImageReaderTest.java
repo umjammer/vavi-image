@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * @version 0.00 2025-11-27 nsano initial version <br>
  */
 @PropsEntity(url = "file:local.properties")
-class CgMateImagerReaderTest {
+class CgMateImageReaderTest {
 
     static boolean localPropertiesExists() {
         return Files.exists(Paths.get("local.properties"));
@@ -64,7 +64,7 @@ class CgMateImagerReaderTest {
     @DisplayName("via spi, manual selection")
     @Disabled("not registered to service yet")
     void test() throws Exception {
-        ImageReader ir = IIOUtil.getImageReader("CGMATE", CgMateImagerReaderTest.class.getName());
+        ImageReader ir = IIOUtil.getImageReader("CGMATE", CgMateImageReaderTest.class.getName());
         ir.setInput(Files.newInputStream(Path.of(cgmate)));
         Image image = ir.read(0);
         assertNotNull(image);
@@ -74,7 +74,7 @@ class CgMateImagerReaderTest {
     @DisplayName("via spi, auto selection")
     @Disabled("not registered to service yet")
     void test1() throws Exception {
-        URL url = CgMateImagerReaderTest.class.getResource("/cgmate.pic");
+        URL url = CgMateImageReaderTest.class.getResource("/cgmate.pic");
         assert url != null;
         Image image = ImageIO.read(url);
         assertNotNull(image);
@@ -86,7 +86,7 @@ class CgMateImagerReaderTest {
     void test0() throws Exception {
         Path path = Path.of(cgmate);
 Debug.println(path + ", " + Files.exists(path));
-        ImageReader ir = new vavi.imageio.cgmate.CgMateImagerReader(new CgMateImageReaderSpi());
+        ImageReader ir = new CgMateImageReader(new CgMateImageReaderSpi());
         ir.setInput(Files.newInputStream(Path.of(cgmate)));
         BufferedImage image = ir.read(0);
         show(image);

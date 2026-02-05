@@ -23,21 +23,20 @@ import javax.imageio.spi.ImageReaderSpi;
 import javax.imageio.stream.ImageInputStream;
 
 import vavi.imageio.WrappedImageInputStream;
-import vavi.imageio.am88.ArtMasterImageReader;
 
 import static java.lang.System.getLogger;
 
 
 /**
- * CgMateImagerReader.
+ * CgMateImageReader.
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (nsano)
  * @version 0.00 251127 nsano initial version <br>
  * @see "https://gemini.google.com/app/3aec2d09cba8b2f9"
  */
-public class CgMateImagerReader extends ImageReader {
+public class CgMateImageReader extends ImageReader {
 
-    private static final Logger logger = getLogger(ArtMasterImageReader.class.getName());
+    private static final Logger logger = getLogger(CgMateImageReader.class.getName());
 
     /** */
     private IIOMetadata metadata;
@@ -46,7 +45,7 @@ public class CgMateImagerReader extends ImageReader {
     private BufferedImage image;
 
     /** */
-    public CgMateImagerReader(ImageReaderSpi originatingProvider) {
+    public CgMateImageReader(ImageReaderSpi originatingProvider) {
         super(originatingProvider);
     }
 
@@ -75,7 +74,7 @@ public class CgMateImagerReader extends ImageReader {
     public BufferedImage read(int imageIndex, ImageReadParam param)
             throws IIOException {
 
-        InputStream is = null;
+        InputStream is;
 
         if (input instanceof ImageInputStream) {
             is = new WrappedImageInputStream((ImageInputStream) input);
@@ -161,7 +160,6 @@ public class CgMateImagerReader extends ImageReader {
     // TODO there is some plain info, RGB is not fixed order.
     private static void decodePlane(byte[] src, int[] srcPtr, byte[] dest) {
         int destPtr = 0;
-        int startSrc = srcPtr[0];
 
         while (destPtr < dest.length && srcPtr[0] < src.length) {
             // Read Command Byte (c9bc: LD A,(HL))
