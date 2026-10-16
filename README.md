@@ -127,7 +127,7 @@
 * DaVinchi (wip, branch:davinch)
 * n88basic image format (wip, branch:n88basic)
 * yet another pic image format (wip, branch:pic)
-* ffmpeg op jna-ize
+* ~~ffmpeg op jna-ize~~
 
 ---
 
