@@ -16,8 +16,6 @@ import javax.imageio.ImageReader;
 import javax.imageio.spi.ImageReaderSpi;
 import javax.imageio.stream.ImageInputStream;
 
-import vavi.imageio.am88.ArtMasterImageReader;
-
 import static java.lang.System.getLogger;
 
 
@@ -119,6 +117,6 @@ logger.log(Level.DEBUG, obj);
 
     @Override
     public ImageReader createReaderInstance(Object obj) {
-        return new ArtMasterImageReader(this);
+        return new CgMateImageReader(this);
     }
 }

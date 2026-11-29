@@ -11,41 +11,43 @@
 
 ### Formats
 
-  * [artmaster 88](http://fileformats.archiveteam.org/wiki/ArtMaster88) (old school japanese pc-8801,9801 image format)
-  * [mag](https://ja.wikipedia.org/wiki/MAG%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88) (maki-chan graphic loader: old school japanese pc-8801,9801 image format)
-  * [zim](https://ja.wikipedia.org/wiki/%E3%83%84%E3%82%A1%E3%82%A4%E3%83%88#Z's_STAFF) (z's staff kid: old school japanese 9801 image format)
-  * [maki](https://mooncore.eu/bunny/txt/makichan.htm) (old school japanese pc-8801,9801,x68000 image format)
-  * [pic](https://ja.wikipedia.org/wiki/PIC_(%E7%94%BB%E5%83%8F%E5%9C%A7%E7%B8%AE)) (old school japanese x68000 image format)
-  * [pi](http://justsolve.archiveteam.org/wiki/Pi_(image_format)) (old school japanese pc-9801 image format)
-  * [windows bitmap](https://www.google.co.jp/books/edition/Windows3_1%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9/YEYsAgAACAAJ?hl=ja)
-  * gif ([non lzw](https://web.archive.org/web/20161106215528/http://homepage1.nifty.com/uchi/software.htm))
-  * windows icon
-  * ppm
+| type                                                                                                                                                                             | staus | comment                                                                 |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----:|-------------------------------------------------------------------------|
+| [artmaster 88](http://fileformats.archiveteam.org/wiki/ArtMaster88)                                                                                                              |  ✅️   | old school japanese pc-8801,9801 image format                           |
+| [mag](https://ja.wikipedia.org/wiki/MAG%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88)                                                                                   |  ✅️   | maki-chan graphic loader: old school japanese pc-8801,9801 image format |
+| [zim](https://ja.wikipedia.org/wiki/%E3%83%84%E3%82%A1%E3%82%A4%E3%83%88#Z's_STAFF)                                                                                              |  ✅️   | z's staff kid: old school japanese 9801 image format                    |
+| [maki](https://mooncore.eu/bunny/txt/makichan.htm)                                                                                                                               |  ✅️   | old school japanese pc-8801,9801,x68000 image format                    |
+| [pic](https://ja.wikipedia.org/wiki/PIC_(%E7%94%BB%E5%83%8F%E5%9C%A7%E7%B8%AE))                                                                                                  |  ✅️   | old school japanese x68000 image format                                 |
+| [pi](http://justsolve.archiveteam.org/wiki/Pi_(image_format))                                                                                                                    |  ✅️   | old school japanese pc-9801 image format                                |
+| [windows bitmap](https://www.google.co.jp/books/edition/Windows3_1%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9/YEYsAgAACAAJ?hl=ja) |  ✅️   |                                                                         |
+| gif ([non lzw](https://web.archive.org/web/20161106215528/http://homepage1.nifty.com/uchi/software.htm))                                                                         |  ✅️   |                                                                         |
+| windows icon                                                                                                                                                                     |  ✅️   |                                                                         |
+| ppm                                                                                                                                                                              |  ✅️   |                                                                         |
 
 ### Resizing
 
-|type|quality|speed|comment|
-|---|---|---|---|
-|`AwtResampleOp`|4|×|`java.awt.Image#getScaledInstance(int,int,Image.SCALE_AREA_AVERAGING)`|
-|`FfmpegResamle`|3|○|??? (`AREA_AVERAGING`)|
-|`Lanczos3ResampleOp`|5|×|👑|
-|`G2dResample`|2|△|`Graphics2d#drawImage` with rendering hints (`VALUE_INTERPOLATION_NEAREST_NEIGHBOR`)| 
-|`AffineTransformOp`|2| |`TYPE_NEAREST_NEIGHBOR`|
+| type                 | quality | speed | comment                                                                              |
+|----------------------|---------|-------|--------------------------------------------------------------------------------------|
+| `AwtResampleOp`      | 4       | ×     | `java.awt.Image#getScaledInstance(int,int,Image.SCALE_AREA_AVERAGING)`               |
+| `FfmpegResamle`      | 3       | ○     | ??? (`AREA_AVERAGING`)                                                               |
+| `Lanczos3ResampleOp` | 5       | ×     | 👑                                                                                   |
+| `G2dResample`        | 2       | △     | `Graphics2d#drawImage` with rendering hints (`VALUE_INTERPOLATION_NEAREST_NEIGHBOR`) | 
+| `AffineTransformOp`  | 2       |       | `TYPE_NEAREST_NEIGHBOR`                                                              |
 
 ### Quantization
 
-| type                                                                             |quality| comment                                                                                |
-|----------------------------------------------------------------------------------|---|----------------------------------------------------------------------------------------|
-| [`ImageMagick`](src/main/java/vavi/awt/image/quantization/ImageMagikQuantizeOp.java) ||                                                                                        |
-| `NeuralNet`                                                                      |👑| [comparison](https://github.com/umjammer/vavi-image-sandbox/wiki/OctTree-vs-NeuralNet) |
-| `OctTree`                                                                        ||                                                                                        |
+| type                                                                                 | quality | comment                                                                                |
+|--------------------------------------------------------------------------------------|---------|----------------------------------------------------------------------------------------|
+| [`ImageMagick`](src/main/java/vavi/awt/image/quantization/ImageMagikQuantizeOp.java) |         |                                                                                        |
+| `NeuralNet`                                                                          | 👑      | [comparison](https://github.com/umjammer/vavi-image-sandbox/wiki/OctTree-vs-NeuralNet) |
+| `OctTree`                                                                            |         |                                                                                        |
 
 ## Installation
 
  * [maven](https://jitpack.io/#umjammer/vavi-image)
  * if you want to use ffmpeg resizing
    * install ffmpeg e.g. `$ brew intall ffmpeg`
-   * exec jvm w/ `java.library.path` system property e.g. `-Djava.library.path=/opt/homebrew/lib`
+   * exec jvm w/ `jna.library.path` system property e.g. `-Djna.library.path=/opt/homebrew/lib`
 
 ## Usage
 
@@ -121,13 +123,13 @@
 * test `OctTreeQuantizer` (only 256 colors?)
 * complete `ImageMagikQuantizer`
 * Lanczos3 filter using AWT API
-* `BufferedImageOp` ???
+* ~~`BufferedImageOp` ???~~
 * https://github.com/iariro/N88BasicImage
 * ~~ffmpeg resize 4byte 32bit operation is wrong~~
 * DaVinchi (wip, branch:davinch)
 * n88basic image format (wip, branch:n88basic)
 * yet another pic image format (wip, branch:pic)
-* ffmpeg op jna-ize
+* ~~ffmpeg op jna-ize~~
 
 ---
 
